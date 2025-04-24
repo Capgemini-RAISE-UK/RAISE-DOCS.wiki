@@ -6,4 +6,4 @@
 * Developers
 * Devops / Infrastructure
 
-<!-- include: diagrams/overview-target-audiences.md -->
+<!-- include: diagrams/mermaid_overview-target-audiences.md -->
