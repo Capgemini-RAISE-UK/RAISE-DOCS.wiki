@@ -8,7 +8,7 @@ First
 <!-- include: github/Capgemini-RAISE/RepositoryList.table.md -->
 
 Second
-<!-- include: github/Capgemini-RAISE_RepositoryList.table.md -->
+<!-- include: github/Capgemini-RAISE_RepositoryList_Table.md -->
 
 ### Capgemini-RAISE-UK
 
