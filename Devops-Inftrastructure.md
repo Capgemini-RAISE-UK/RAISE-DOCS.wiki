@@ -79,6 +79,14 @@
 
 ## Github Requirements
 
-- Permissions
+### Admin
+
+TODO: PAT Tokens / SSH Certificates
 
 ## Azure Devops (Pipelines)
+
+### Create a test org
+
+### Requirements builds
+
+- Hosted Agent
