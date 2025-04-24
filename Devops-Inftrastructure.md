@@ -6,13 +6,13 @@
 
 Repositories
 
-<!-- include: diagrams/github/Capgemini-RAISE\RepositoryList.table.md -->
+<!-- include: github/Capgemini-RAISE\RepositoryList.table.md -->
 
 ### Capgemini-RAISE-UK
 
 Repositories
 
-<!-- include: diagrams/github/Capgemini-RAISE-UK\RepositoryList.table.md -->
+<!-- include: github/Capgemini-RAISE-UK\RepositoryList.table.md -->
 
 ## Github Requirements
 
