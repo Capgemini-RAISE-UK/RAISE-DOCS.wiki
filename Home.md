@@ -12,4 +12,4 @@ TODO: Either link to or copy a definition of RAISE
 * Developers
 * [Devops / Infrastructure](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/Devops-Inftrastructure)
 
-<!-- include: diagrams/mermaid_overview-target-audiences.md -->
+<!-- include: ./diagrams/mermaid_overview-target-audiences.md -->
