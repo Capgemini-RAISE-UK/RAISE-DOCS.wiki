@@ -4,17 +4,13 @@
 
 ### Capgemini-RAISE
 
-First
-<!-- include: github/Capgemini-RAISE/RepositoryList.table.md -->
-
-Second
-<!-- include: github/Capgemini-RAISE_RepositoryList_Table.md -->
+<!-- include: includes\Capgemini-RAISE_RepositoryList_Table.md -->
 
 ### Capgemini-RAISE-UK
 
 Repositories
 
-<!-- include: github/Capgemini-RAISE-UK/RepositoryList.table.md -->
+<!-- include: github\Capgemini-RAISE-UK\RepositoryList.table.md -->
 
 ## Github Requirements
 
