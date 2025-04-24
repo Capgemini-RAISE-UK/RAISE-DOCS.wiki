@@ -8,8 +8,9 @@
 
 ```mermaid
 flowchart TD
-  A[Users] --> B[Non-Technical]
-  A --> C[Technical]
-  A --> D[Developers]
-  A --> E[DevOps / Infrastructure]
+  OVIEW[Overview] --> U-0[Users]
+  U-0 --> U-NT[Non-Technical]
+  U-0 --> U-T[Technical]
+  OVIEW --> D-0[Developers]
+  OVIEW --> D-OPS[DevOps / Infrastructure]
 ```
