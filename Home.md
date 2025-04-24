@@ -1,5 +1,3 @@
-__TOC__
-
 # Raise
 
 This is where we have documented the Capgemini UK implementation of RAISE
