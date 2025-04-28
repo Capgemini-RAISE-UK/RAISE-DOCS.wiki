@@ -34,5 +34,5 @@ flowchart TD
 
 The organisation details where known are detailed on the respective pages.
 
-* [Capgemini-RAISE](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/GithubPages\Capgemini-RAISE_main.md)
-* [Capgemini-RAISE-UK](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/GithubPages\Capgemini-RAISE-UK_main.md)
+* [Capgemini-RAISE](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/Capgemini-RAISE_main)
+* [Capgemini-RAISE-UK](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/Capgemini-RAISE-UK_main)
