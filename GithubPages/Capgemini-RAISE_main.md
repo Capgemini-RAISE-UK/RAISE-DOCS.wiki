@@ -3,5 +3,5 @@
 Global Github organisation
 
 ## Repositories
-<!-- BEGIN_WIKI_INCLUDE: GH;Capgemini-RAISE;RepositoryList -->
-<!-- END_WIKI_INCLUDE -->
+<!-- BEGIN_PSDOCS_INCLUDE: GH;Capgemini-RAISE;RepositoryList -->
+<!-- END_PSDOCS_INCLUDE -->
