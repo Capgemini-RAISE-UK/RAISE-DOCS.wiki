@@ -6,7 +6,7 @@
 
 ```mermaid
 ---
-title: Build POC
+title: Pipeline Summary
 ---
 
 flowchart TD
@@ -26,11 +26,40 @@ The following repositories are referenced for pipeline and terraform code:
   * [Pipeline: Capgemini-RAISE-UK.RAISE-DEVOPS](https://dev.azure.com/cg-hmrc-genai-costops/POC-Raise-Implementation/_build?definitionId=11)  
 * [RAISE-CORE-Terraform](https://github.com/Capgemini-RAISE-UK/RAISE-CORE-Terraform)
 
+### Build Execution
+
+Builds are setup to execute manually, against any branch within the RAISE-DEVOPS repository
+
+#### Parameters
+
+| Name | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| Environment ID | string | poc | A code which determines the variables and settings used |
+| Run Action | string | apply | Apply will deploy or destroy will remove NB: A plan is always run |
+| Implement Plan | boolean | false | If false the generated plan is not executed |
+
+```mermaid
+---
+title: Pipeline Details
+---
+flowchart TD
+  mainYaml[/ azure\pipelines\Raise-Core-Terraform-CD-Stages.yml \] <--> var-1([/common-deploy-var.yml])
+  mainYaml <--> repoSelf[(RAISE-DEVOPS)]
+  repoSelf <--> repoTF[(RAISE-CORE-Terraform)]
+  repoTF --> jobSetup[[Setup Terraform]]
+  jobSetup --> jobSetup-pwshInstall[Install Required PowerShell Modules]
+  jobSetup-pwshInstall --> jobSetup-yamlvar2json([Convert 'xxx-tf-deploy-var.yaml' to json])
+  jobSetup-yamlvar2json --> jobsetup-TfBackend[[Ensure terraform backend is created]]
+  jobsetup-TfBackend --> AzureRg[(rg-terraform-test)]
+```
+
 ### Azure POC Setup
 
 | Name | Type | Id / Description |
 | ------- | ---- | ------------- |
 | capgemini.onmicrosoft.com | Tenant | 76a2ae5a-9f00-4f6b-95ed-5d33d77c4d61 |
 | HMRC Market Unit GenAI Initiative | Subscription | 5089a88c-3250-49d7-af25-36725379a43f |
-| [rg-terraform-test](https://portal.azure.com/#@capgemini.onmicrosoft.com/resource/subscriptions/5089a88c-3250-49d7-af25-36725379a43f/resourceGroups/rg-terraform-test/overview) | Resource Group | Proof of Concept resources |
+| [rg-terraform-test](https://portal.azure.com/#@capgemini.onmicrosoft.com/resource/subscriptions/5089a88c-3250-49d7-af25-36725379a43f/resourceGroups/rg-terraform-test/overview) |
+Resource Group | Proof of Concept resources |
+| vm-raise-test-build-agent | Virtual Machine | Linux build agent, linked to Azure Pipelines Agent Pool |
 
