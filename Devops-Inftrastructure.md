@@ -2,6 +2,8 @@
 
 ## Azure Terraform
 
+The terraform code for azure is held within the
+
 ### Azure Devops Pipelines
 
 ```mermaid
@@ -42,38 +44,89 @@ azure/pipelines/Raise-Core-Terraform-CD-Stages.yml
 | Run Action | string | apply | Apply will deploy or destroy will remove NB: A plan is always run |
 | Implement Plan | boolean | false | If false the generated plan is not executed |
 
+#### Variables
+
+Common variables are pre loaded from `/common-deploy-var.yml`
+
 #### Pipeline Execution
 
+##### Initialise for each job
+
 ```mermaid
----
-title: Initialise for each job
----
 flowchart TD
-  Load-Common-Var([/common-deploy-var.yml]) --> Init-Checkout-self[(RAISE-DEVOPS)]
-  Init-Checkout-self --> Init-Checkout-terraform[(RAISE-CORE-Terraform)]
+  Init-Checkout-self[(RAISE-DEVOPS)] --> Init-Checkout-terraform[(RAISE-CORE-Terraform)]
   Init-Checkout-terraform --> Job-Setup[[Prerequisite Setup]]
-  Init-Checkout-terraform --> Job-Plan[[Terraform Create Plan]]
-  Init-Checkout-terraform --> jobRun_Flag{Run Apply or Destroy?}
+  Init-Checkout-terraform --> jobPlan_PrevJobOk{Setup ran successfully?}
+  jobPlan_PrevJobOk -->|No| PipelineStop((STOP PIPELINE))
+  jobPlan_PrevJobOk -->|Yes| Job-Plan[[Terraform Create Plan]]
+  Init-Checkout-terraform --> jobRun_PrevJobOk{Create Plan ran successfully?}
+  jobRun_PrevJobOk -->|No| PipelineStop((STOP PIPELINE))
+  jobRun_PrevJobOk -->|Yes| jobRun_Flag{Run Apply or Destroy?}
   jobRun_Flag -->|No| PipelineStop((STOP PIPELINE))
   jobRun_Flag -->|Yes| jobRun[[Terraform Implement Plan]]
 
 ```
 
+##### Prerequisite Setup
+
 ```mermaid
----
-title: Prerequisite Setup
----
 flowchart TD
-  step-001-pwshInstall[[Install Required PowerShell Modules]] --> step-002-yamlvar2json([Convert 'xxx-tf-deploy-var.yaml' to json])
-  step-002-yamlvar2json --> step-003-TfBackend[[Ensure terraform backend is created]]
-  step-002-yamlvar2json --> |Artifacts Staging| step-002-var-json-file[(xxx-tf-deploy-var.json)]
-  step-002-var-json-file --> |Read| step-003-TfBackend
-  step-003-TfBackend --> step-003-RG[Ensure 'tfvar.backend.rg.name' resource group exists]
-  step-003-RG --> step-003-SA[Ensure 'tfvar.backend.storage.account.name' storage account exists]
-  step-003-SA --> step-003-SA-Container[Ensure 'tfvar.backend.container.name' storage account container exists]
-  step-003-TfBackend -->|Make artifacts available| step-004-Publish[/Publish to Build/]
+  step-100-pwshInstall[[Install Required PowerShell Modules]] --> step-200-yamlvar2json([Convert 'xxx-tf-deploy-var.yaml' to json])
+  step-200-yamlvar2json --> step-300-TfBackend[[Ensure terraform backend is created]]
+  step-200-yamlvar2json --> |Artifacts Staging| step-200-var-json-file[(xxx-tf-deploy-var.json)]
+  step-200-var-json-file --> |Read| step-300-TfBackend
+  step-300-TfBackend --> step-300-RG[Ensure 'tfvar.backend.rg.name' resource group exists]
+  step-300-RG --> step-300-SA[Ensure 'tfvar.backend.storage.account.name' storage account exists]
+  step-300-SA --> step-300-SA-Container[Ensure 'tfvar.backend.container.name' storage account container exists]
+  step-300-TfBackend -->|Make artifacts available| step-400-Publish[/Publish to Build/]
+  step-200-yamlvar2json --> step-400-Publish
 ```
 
+##### Terraform Create Plan
+
+```mermaid
+flowchart TD
+  step-100-Download[[Download Build Artifacts]] --> |Artifacts Staging| step-100-var-json-file[(xxx-tf-deploy-var.json)]
+  step-100-Download --> step-200-Install-TF[[Install Terraform]]
+  %% START: Detokenize terraform files
+  step-200-Install-TF --> |/scripts/pwsh/ReplaceTokensInTerraformFiles.ps1| step-300-TF-Detokenize[[Replace Tokens In Terraform Files']]
+  step-100-var-json-file --> |Read|step-300-TF-Detokenize
+  step-300-TF-Detokenize --> |Replace Tokens| step-310-TF-Detokenize[('main.tf' and 'terraform.tfvars')]
+  %% END:  Detokenize terraform files
+  step-300-TF-Detokenize --> |/scripts/pwsh/TerraformCreatePlan.ps1| step-400-TF-Plan[[Create Terraform Plan 'apply or destroy']]
+  step-400-TF-Plan --> step-400-SetLoc[Set folder to 'RAISE-CORE-Terraform/Terraform_azure']
+  step-400-SetLoc --> step-400-FindTfVars{terraform.tfvars exits?}
+  step-400-FindTfVars --> |No| PipelineStop((STOP PIPELINE))
+  step-400-FindTfVars --> |Yes| step-400-Flag{Apply or Destroy?}
+  step-400-Flag --> |Apply| step-400-RunTfPlanApply[terraform plan for apply]
+  step-400-Flag --> |Destroy| step-400-RunTfPlanDestroy[terraform plan for destroy]
+  step-400-RunTfPlanApply --> |Artifacts Staging| step-400-TfPlanFile[raise-cd-xxx-1.0.yyyymmdd.rev.tfplan]
+  step-400-RunTfPlanDestroy --> |Artifacts Staging| step-400-TfPlanFile
+  step-400-TF-Plan --> |Make artifacts available| step-500-Publish[/Publish to Build/]
+  step-400-TfPlanFile --> step-500-Publish
+```
+
+##### Terraform Implement Plan
+
+```mermaid
+flowchart TD
+  step-100-Download[[Download Build Artifacts]] --> |Artifacts Staging| step-110-Download[(xxx-tf-deploy-var.json)]
+  step-100-Download --> |Artifacts Staging| step-120-Download[(raise-cd-xxx-1.0.yyyymmdd.rev.tfplan)]
+  step-100-Download --> step-200-Install-TF[[Install Terraform]]
+  %% START: Detokenize terraform files
+  step-200-Install-TF --> |/scripts/pwsh/ReplaceTokensInTerraformFiles.ps1| step-300-TF-Detokenize[[Replace Tokens In Terraform Files']]
+  step-110-Download --> |Read|step-300-TF-Detokenize
+  step-300-TF-Detokenize --> |Replace Tokens| step-310-TF-Detokenize[('main.tf' and 'terraform.tfvars')]
+  %% END:  Detokenize terraform files
+  step-300-TF-Detokenize --> |/scripts/pwsh/TerraformCreatePlan.ps1| step-400-TF-Apply[[Execute Terraform Plan']]
+  step-120-Download --> |Read|step-400-TF-Apply
+  step-400-TF-Apply --> step-410-TF-Apply[Set folder to 'RAISE-CORE-Terraform/Terraform_azure']
+  step-410-TF-Apply --> step-420-TF-Apply{terraform.tfvars exits?}
+  step-420-TF-Apply --> |No| PipelineStop((STOP PIPELINE))
+  step-420-TF-Apply --> |Yes| step-430-TF-Apply{Apply or Destroy?}
+  step-430-TF-Apply --> |Apply| step-440-TF-Apply[terraform apply]
+  step-430-TF-Apply --> |Apply| step-450-TF-Apply[terraform destroy]
+```
 
 ### Azure POC Setup
 
