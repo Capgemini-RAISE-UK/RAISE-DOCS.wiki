@@ -2,15 +2,12 @@
 
 ## Azure Terraform
 
-The terraform code for azure is held within the [Capgemini-RAISE-UK/RAISE-CORE-Terraform](https://github.com/Capgemini-RAISE-UK/RAISE-CORE-Terraform) repository  
-
-The devops code is held within the [Capgemini-RAISE-UK/RAISE-DEVOPS](https://github.com/Capgemini-RAISE-UK/RAISE-DEVOPS) repository
 
 
 
 ## Azure Devops
 
-* [Azure Devops Setup](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/AzureDevopsSetup#azure-devops-setup)
+* [Azure Devops Setup](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/Azure-Devops-Setup#azure-devops-setup)
 
 ### Azure Devops Pipelines
 
