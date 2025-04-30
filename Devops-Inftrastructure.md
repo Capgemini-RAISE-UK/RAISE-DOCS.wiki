@@ -46,16 +46,22 @@ flowchart TD
   mainYaml[/ azure\pipelines\Raise-Core-Terraform-CD-Stages.yml \] <--> var-1([/common-deploy-var.yml])
   mainYaml <--> repoSelf[(RAISE-DEVOPS)]
   repoSelf <--> repoTF[(RAISE-CORE-Terraform)]
-  repoTF --> jobSetup[[Setup Terraform]]
+  repoTF --> jobSetup[[1 Setup Terraform]]
   jobSetup --> jobSetup-pwshInstall[Install Required PowerShell Modules]
   jobSetup-pwshInstall --> jobSetup-yamlvar2json([Convert 'xxx-tf-deploy-var.yaml' to json])
   jobSetup-yamlvar2json --> jobSetup-TfBackend[[Ensure terraform backend is created]]
   jobSetup-TfBackend --> AzureRg[(rg-terraform-test)]
-  repoTF --> jobPlan[[Create Terraform plan]]
+  repoTF --> jobPlan[[2 Create Terraform plan]]
   jobPlan --> jobPlan_yamlvar2json([Read Environment Variables])
   jobSetup-yamlvar2json --> jobPlan_yamlvar2json
   jobPlan_yamlvar2json --> jobPlan_install_tf[Install Terraform]
-
+  jobPlan_install_tf --> jobPlan_tf_createPlan[Terraform Create Plan]
+  jobPlan_tf_createPlan --> jobPlan_planFile([Terraform Plan File for apply or destroy])
+  repoTF --> jobRun_Flag{Run Apply or Destroy?}
+  jobRun_Flag -->|Yes| jobRun[[3 Run Apply or Destroy]]
+  jobRun --> jobRun_yamlvar2json([Read Environment Variables])
+  jobSetup-yamlvar2json --> jobRun_yamlvar2json
+  jobRun_Flag -->|No| jobStop((STOP))
 
 ```
 
