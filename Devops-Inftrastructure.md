@@ -24,7 +24,6 @@ Resource Group | Proof of Concept resources |
 
 ### Azure Devops Pipelines
 
-For more technical information see [Azure Devops Documentation](https://learn.microsoft.com/en-us/azure/devops/?view=azure-devops)
 
 Where ever posable a data driven approach has been adopted, there may be some updates required to fully deploy to another 'Environment'.
 
