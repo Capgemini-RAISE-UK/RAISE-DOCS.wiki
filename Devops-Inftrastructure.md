@@ -2,9 +2,27 @@
 
 ## Azure Terraform
 
-The terraform code for azure is held within the
+The terraform code for azure is held within the [Capgemini-RAISE-UK/RAISE-CORE-Terraform](https://github.com/Capgemini-RAISE-UK/RAISE-CORE-Terraform) repository  
+
+The devops code is held within the [Capgemini-RAISE-UK/RAISE-DEVOPS](https://github.com/Capgemini-RAISE-UK/RAISE-DEVOPS) repository
+
+### Azure POC Setup
+
+Currently we are testing within the Azure Subscription / Resource Group
+
+| Name | Type | Id / Description |
+| ------- | ---- | ------------- |
+| capgemini.onmicrosoft.com | Tenant | 76a2ae5a-9f00-4f6b-95ed-5d33d77c4d61 |
+| HMRC Market Unit GenAI Initiative | Subscription | 5089a88c-3250-49d7-af25-36725379a43f |
+| [rg-terraform-test](https://portal.azure.com/#@capgemini.onmicrosoft.com/resource/subscriptions/5089a88c-3250-49d7-af25-36725379a43f/resourceGroups/rg-terraform-test/overview) |
+Resource Group | Proof of Concept resources |
+| vm-raise-test-build-agent | Virtual Machine | Linux build agent, linked to Azure Pipelines Agent Pool |
 
 ### Azure Devops Pipelines
+
+For more technical information see [Azure Devops Documentation](https://learn.microsoft.com/en-us/azure/devops/?view=azure-devops)
+
+Where ever posable a data driven approach has been adopted, there may be some updates required to fully deploy to another 'Environment'.
 
 ```mermaid
 ---
@@ -127,14 +145,3 @@ flowchart TD
   step-430-TF-Apply --> |Apply| step-440-TF-Apply[terraform apply]
   step-430-TF-Apply --> |Apply| step-450-TF-Apply[terraform destroy]
 ```
-
-### Azure POC Setup
-
-| Name | Type | Id / Description |
-| ------- | ---- | ------------- |
-| capgemini.onmicrosoft.com | Tenant | 76a2ae5a-9f00-4f6b-95ed-5d33d77c4d61 |
-| HMRC Market Unit GenAI Initiative | Subscription | 5089a88c-3250-49d7-af25-36725379a43f |
-| [rg-terraform-test](https://portal.azure.com/#@capgemini.onmicrosoft.com/resource/subscriptions/5089a88c-3250-49d7-af25-36725379a43f/resourceGroups/rg-terraform-test/overview) |
-Resource Group | Proof of Concept resources |
-| vm-raise-test-build-agent | Virtual Machine | Linux build agent, linked to Azure Pipelines Agent Pool |
-
