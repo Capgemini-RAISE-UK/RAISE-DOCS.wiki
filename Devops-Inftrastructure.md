@@ -18,6 +18,10 @@ Currently we are testing within the Azure Subscription / Resource Group
 Resource Group | Proof of Concept resources |
 | vm-raise-test-build-agent | Virtual Machine | Linux build agent, linked to Azure Pipelines Agent Pool |
 
+## Azure Devops
+
+* [Azure Devops Setup](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/AzureDevopsSetup)
+
 ### Azure Devops Pipelines
 
 For more technical information see [Azure Devops Documentation](https://learn.microsoft.com/en-us/azure/devops/?view=azure-devops)
