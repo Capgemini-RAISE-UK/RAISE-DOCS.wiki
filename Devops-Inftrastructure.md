@@ -49,8 +49,14 @@ flowchart TD
   repoTF --> jobSetup[[Setup Terraform]]
   jobSetup --> jobSetup-pwshInstall[Install Required PowerShell Modules]
   jobSetup-pwshInstall --> jobSetup-yamlvar2json([Convert 'xxx-tf-deploy-var.yaml' to json])
-  jobSetup-yamlvar2json --> jobsetup-TfBackend[[Ensure terraform backend is created]]
-  jobsetup-TfBackend --> AzureRg[(rg-terraform-test)]
+  jobSetup-yamlvar2json --> jobSetup-TfBackend[[Ensure terraform backend is created]]
+  jobSetup-TfBackend --> AzureRg[(rg-terraform-test)]
+  repoTF --> jobPlan[[Create Terraform plan]]
+  jobPlan --> jobPlan_yamlvar2json([Read Environment Variables])
+  jobSetup-yamlvar2json --> jobPlan_yamlvar2json
+  jobPlan_yamlvar2json --> jobPlan_install_tf[Install Terraform]
+
+
 ```
 
 ### Azure POC Setup
