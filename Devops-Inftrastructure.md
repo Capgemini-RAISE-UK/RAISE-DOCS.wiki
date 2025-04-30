@@ -28,7 +28,11 @@ The following repositories are referenced for pipeline and terraform code:
 
 ### Build Execution
 
-Builds are setup to execute manually, against any branch within the RAISE-DEVOPS repository
+Builds are setup to execute manually, against any branch within the RAISE-DEVOPS repository, using:
+
+```:yaml
+azure/pipelines/Raise-Core-Terraform-CD-Stages.yml
+```
 
 #### Parameters
 
@@ -38,32 +42,38 @@ Builds are setup to execute manually, against any branch within the RAISE-DEVOPS
 | Run Action | string | apply | Apply will deploy or destroy will remove NB: A plan is always run |
 | Implement Plan | boolean | false | If false the generated plan is not executed |
 
+#### Pipeline Execution
+
 ```mermaid
 ---
-title: Pipeline Details
+title: Initialise for each job
 ---
 flowchart TD
-  mainYaml[/ azure\pipelines\Raise-Core-Terraform-CD-Stages.yml \] <--> var-1([/common-deploy-var.yml])
-  mainYaml <--> repoSelf[(RAISE-DEVOPS)]
-  repoSelf <--> repoTF[(RAISE-CORE-Terraform)]
-  repoTF --> jobSetup[[1 Setup Terraform]]
-  jobSetup --> jobSetup-pwshInstall[Install Required PowerShell Modules]
-  jobSetup-pwshInstall --> jobSetup-yamlvar2json([Convert 'xxx-tf-deploy-var.yaml' to json])
-  jobSetup-yamlvar2json --> jobSetup-TfBackend[[Ensure terraform backend is created]]
-  jobSetup-TfBackend --> AzureRg[(rg-terraform-test)]
-  repoTF --> jobPlan[[2 Create Terraform plan]]
-  jobPlan --> jobPlan_yamlvar2json([Read Environment Variables])
-  jobSetup-yamlvar2json --> jobPlan_yamlvar2json
-  jobPlan_yamlvar2json --> jobPlan_install_tf[Install Terraform]
-  jobPlan_install_tf --> jobPlan_tf_createPlan[Terraform Create Plan]
-  jobPlan_tf_createPlan --> jobPlan_planFile([Terraform Plan File for apply or destroy])
-  repoTF --> jobRun_Flag{Run Apply or Destroy?}
-  jobRun_Flag -->|Yes| jobRun[[3 Run Apply or Destroy]]
-  jobRun --> jobRun_yamlvar2json([Read Environment Variables])
-  jobSetup-yamlvar2json --> jobRun_yamlvar2json
-  jobRun_Flag -->|No| jobStop((STOP))
+  Load-Common-Var([/common-deploy-var.yml]) --> Init-Checkout-self[(RAISE-DEVOPS)]
+  Init-Checkout-self --> Init-Checkout-terraform[(RAISE-CORE-Terraform)]
+  Init-Checkout-terraform --> Job-Setup[[Prerequisite Setup]]
+  Init-Checkout-terraform --> Job-Plan[[Terraform Create Plan]]
+  Init-Checkout-terraform --> jobRun_Flag{Run Apply or Destroy?}
+  jobRun_Flag -->|No| PipelineStop((STOP PIPELINE))
+  jobRun_Flag -->|Yes| jobRun[[Terraform Implement Plan]]
 
 ```
+
+```mermaid
+---
+title: Prerequisite Setup
+---
+flowchart TD
+  step-001-pwshInstall[[Install Required PowerShell Modules]] --> step-002-yamlvar2json([Convert 'xxx-tf-deploy-var.yaml' to json])
+  step-002-yamlvar2json --> step-003-TfBackend[[Ensure terraform backend is created]]
+  step-002-yamlvar2json --> |Artifacts Staging| step-002-var-json-file[(xxx-tf-deploy-var.json)]
+  step-002-var-json-file --> |Read| step-003-TfBackend
+  step-003-TfBackend --> step-003-RG[Ensure 'tfvar.backend.rg.name' resource group exists]
+  step-003-RG --> step-003-SA[Ensure 'tfvar.backend.storage.account.name' storage account exists]
+  step-003-SA --> step-003-SA-Container[Ensure 'tfvar.backend.container.name' storage account container exists]
+  step-003-TfBackend -->|Make artifacts available| step-004-Publish[/Publish to Build/]
+```
+
 
 ### Azure POC Setup
 
