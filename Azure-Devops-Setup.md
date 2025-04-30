@@ -11,13 +11,11 @@ We are using a free 5 user Azure Devops organization  [cg-hmrc-genai-costops](ht
 
 Current administrators are:
 
-![cg-hmrc-genai-costops\Project Collection Administrators](cg-hmrc-genai-costops_ProjectCollectionAdministrators.png)
-
+![Project Collection Administrators](includes/cg-hmrc-genai-costops_ProjectCollectionAdministrators.png)
 
 ### Agent Pools
 
-![Azure Devops Agent Pools](AzureDevops_AgentPools.png)
-
+![Azure Devops Agent Pools](includes/AzureDevops_AgentPools.png)
 
 
 ### Service Connections
