@@ -20,7 +20,7 @@ Resource Group | Proof of Concept resources |
 
 ## Azure Devops
 
-* [Azure Devops Setup](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/AzureDevopsSetup)
+* [Azure Devops Setup](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/AzureDevopsSetup#azure-devops-setup)
 
 ### Azure Devops Pipelines
 
