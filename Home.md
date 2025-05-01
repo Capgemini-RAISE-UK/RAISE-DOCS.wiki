@@ -32,10 +32,7 @@ flowchart TD
   GH-G[Capgemini-RAISE] --> GH-UK[Capgemini-RAISE-UK]
 ```
 
-The organisation details where known are detailed on the respective pages.
-
-* [Capgemini-RAISE](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/Capgemini-RAISE_main)
-* [Capgemini-RAISE-UK](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/Capgemini-RAISE-UK_main)
+The organization details can be found [here](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/Github-Organisation-Details)
 
 This initial wiki is aimed to give a general overview and a 'technical' introduction initially around Infrastructure deployed with Terraform into Azure via a Azure Devops Pipeline.
 
