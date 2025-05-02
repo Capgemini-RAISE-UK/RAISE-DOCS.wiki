@@ -6,4 +6,4 @@
   * Azure Devops
     * [Setup](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/Azure-Devops-Setup#azure-devops-setup)
     * [Pipelines](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/Azure-Devops-Pipelines)
-    * [Azure-Core-Terraform](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/Azure-Devops-Pipelines-Azure-Core-Terraform)
+      * [Azure-Core-Terraform](https://github.com/Capgemini-RAISE-UK/RAISE-DOCS/wiki/Azure-Devops-Pipelines-Azure-Core-Terraform)
